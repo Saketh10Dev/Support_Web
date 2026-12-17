@@ -19,7 +19,7 @@
 
 const SUPABASE_URL = "https://mgezgvjanpkofxyyenix.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ihKwcFREkNsMshEvJRawQQ_VpvT9aU4";
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "";
 
 const STORAGE_KEY = "orbitdesk-support-v4";
 const normalizedSupabaseUrl = SUPABASE_URL.replace(/\/+$/, "");

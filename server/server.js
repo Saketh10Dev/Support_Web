@@ -185,9 +185,12 @@ Use memories only when they are relevant to the current request. Use order detai
 // HOME ROUTE
 // ==========================================
 
-app.get("/", (req, res) => {
-  res.send("Orbitdesk backend is running!");
-});
+const path = require("path");
+const root = path.join(__dirname, "..");
+
+app.get("/", (req, res) => res.sendFile(path.join(root, "index.html")));
+app.get("/script.js", (req, res) => res.sendFile(path.join(root, "script.js")));
+app.get("/style.css", (req, res) => res.sendFile(path.join(root, "style.css")));
 
 // ==========================================
 // AI SUGGESTION ROUTE
