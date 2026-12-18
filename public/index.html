@@ -6,24 +6,47 @@
   <meta name="theme-color" content="#090e1b">
 
   <title>Orbitdesk — AI Support Dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
 
-<div class="app-shell">
+<section class="auth-page" id="loginPage" aria-labelledby="loginTitle">
+  <form class="auth-card" id="loginForm">
+    <a class="brand auth-brand" href="/" aria-label="Orbitdesk home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72m0-12.72L5.64 18.36" /></svg>
+      </span>
+      <span>orbit<span class="brand-light">desk</span></span>
+    </a>
+    <div class="eyebrow">SUPPORT WORKSPACE</div>
+    <h1 id="loginTitle">Sign in to your inbox</h1>
+    <p>Use your support-agent account to continue.</p>
+    <label for="loginEmail">Work email</label>
+    <input id="loginEmail" type="email" autocomplete="username" required>
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required>
+    <button class="send-btn" id="loginSubmit" type="submit">Sign in</button>
+    <p class="form-error" id="loginError" role="alert"></p>
+  </form>
+</section>
+
+<div class="app-shell" id="appShell" hidden>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
 
     <a class="brand" href="#">
-      <span class="brand-mark">✳</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72m0-12.72L5.64 18.36" /></svg>
+      </span>
       <span>orbit<span class="brand-light">desk</span></span>
     </a>
 
@@ -31,13 +54,13 @@
 
     <nav class="main-nav">
       <button class="nav-item active" id="inboxNav">
-        <span>▤</span>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 13h4l2 3h4l2-3h4" /></svg></span>
         Inbox
         <b id="inboxCount">0</b>
       </button>
 
       <button class="nav-item" id="activityNav">
-        <span>▥</span>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" /></svg></span>
         Activity
       </button>
     </nav>
@@ -45,23 +68,27 @@
     <div class="sidebar-bottom">
 
       <div class="plan-card">
-        <span class="plan-icon">✦</span>
+        <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 12 .9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15Z" /></svg></span>
 
         <div>
           <strong>AI assistant</strong>
-          <small>Demo mode · Ready</small>
+          <small id="aiStatusSmall">Checking service…</small>
         </div>
 
-        <i class="online-dot"></i>
+        <i class="online-dot" id="aiStatusDot" aria-label="Service status"></i>
       </div>
 
       <div class="agent-mini">
-        <div class="agent-avatar">JD</div>
+        <div class="agent-avatar">SA</div>
 
         <div>
-          <strong>Jordan Davis</strong>
+          <strong id="agentName">Support agent</strong>
           <small>Support agent</small>
         </div>
+        <button id="signOutBtn" class="sign-out-btn" type="button" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-8" /></svg>
+          <span class="sign-out-label">Sign out</span>
+        </button>
       </div>
 
     </div>
@@ -79,7 +106,7 @@
       </div>
 
       <label class="search-box" id="searchBox">
-        <span>⌕</span>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></span>
 
         <input
           id="searchInput"
@@ -88,7 +115,7 @@
           aria-label="Search conversations"
         >
 
-        <kbd>Ctrl K</kbd>
+        <kbd id="shortcutHint">⌘ K</kbd>
       </label>
 
     </header>
@@ -107,21 +134,24 @@
             <p id="conversationSummary">0 conversations · 0 unread</p>
           </div>
 
-          <span class="inbox-total" id="totalConversations">0</span>
+          <div class="inbox-heading-actions">
+            <button type="button" class="new-conversation-btn" id="newConversationBtn">New</button>
+            <span class="inbox-total" id="totalConversations">0</span>
+          </div>
 
         </div>
 
         <div class="filter-tabs">
 
-          <button class="filter-tab active" data-filter="all">
+          <button class="filter-tab active" data-filter="all" aria-pressed="true">
             All
           </button>
 
-          <button class="filter-tab" data-filter="open">
+          <button class="filter-tab" data-filter="open" aria-pressed="false">
             Open
           </button>
 
-          <button class="filter-tab" data-filter="resolved">
+          <button class="filter-tab" data-filter="resolved" aria-pressed="false">
             Resolved
           </button>
 
@@ -155,9 +185,9 @@
           </div>
 
           <div class="summary-card">
-            <span>Resolved today</span>
+            <span>Resolved conversations</span>
             <strong id="resolvedMetric">0</strong>
-            <small>Closed today</small>
+            <small>Closed conversations</small>
           </div>
 
           <div class="summary-card">
@@ -174,12 +204,12 @@
 
           <div class="customer-heading">
 
-            <div class="avatar" id="headerAvatar">AM</div>
+            <div class="avatar" id="headerAvatar">C</div>
 
             <div>
-              <div class="customer-name" id="headerName">Alex Morgan</div>
+              <div class="customer-name" id="headerName">Select a conversation</div>
               <div class="customer-sub" id="headerSub">
-                alex.morgan@email.com
+                No conversation selected
               </div>
             </div>
 
@@ -201,6 +231,7 @@
             <button id="resolveBtn" class="resolve-btn">
               Resolve ticket
             </button>
+            <button id="detailsToggle" class="details-toggle" type="button" aria-expanded="false" aria-controls="detailsPanel">Details</button>
 
           </div>
 
@@ -211,14 +242,12 @@
         <div class="chat-toolbar">
 
           <span>
-            ✉ Email conversation
+            <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg> Conversation
             <span class="muted">·</span>
-            <strong id="ticketId">#ORB-2048</strong>
+            <strong id="ticketId">—</strong>
           </span>
 
-          <span class="ticket-status" id="ticketStatus">
-            ● Open
-          </span>
+          <span class="ticket-status" id="ticketStatus">Open</span>
 
         </div>
 
@@ -227,43 +256,39 @@
         <div class="messages" id="messages" aria-live="polite"></div>
 
 
-        <!-- TYPING INDICATOR -->
-        <div class="typing-row" id="typingIndicator" hidden>
-
-          <span class="typing-dots">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-
-          <span id="typingText">Customer is typing...</span>
-
-        </div>
-
-
         <!-- COMPOSER -->
         <div class="composer-wrap">
 
           <div class="ai-suggestion">
 
-            <span class="sparkle">✦</span>
+            <span class="sparkle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" /></svg></span>
 
             <div class="suggestion-copy">
 
               <strong>
                 AI reply suggestion
-                <span class="demo-label">HINDSIGHT + GROQ</span>
+                <span class="ai-label">AI DRAFT</span>
               </strong>
 
               <p id="suggestionText">
                 Select a conversation to generate a reply.
               </p>
 
+              <p class="memory-used" id="memoryUsed" aria-live="polite"></p>
             </div>
 
-            <button id="useSuggestion" class="use-suggestion">
-              Use reply ↗
-            </button>
+            <div class="suggestion-actions">
+              <label class="tone-control" for="toneSelect">
+                <span class="sr-only">Suggestion tone</span>
+                <select id="toneSelect" aria-label="Suggestion tone">
+                  <option value="friendly">Friendly</option>
+                  <option value="formal">Formal</option>
+                  <option value="short">Short</option>
+                </select>
+              </label>
+              <button id="regenerateSuggestion" class="quiet-action" type="button">Regenerate</button>
+              <button id="useSuggestion" class="use-suggestion" type="button">Use reply</button>
+            </div>
 
           </div>
 
@@ -273,12 +298,13 @@
             <input
               id="messageInput"
               autocomplete="off"
+              maxlength="6000"
               placeholder="Write a reply..."
               aria-label="Write a reply"
             >
 
             <button class="send-btn" type="submit">
-              Send ↑
+              Send <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 19 5l-5 14-2-6-7-1Zm7 1 7-8" /></svg>
             </button>
 
           </form>
@@ -294,7 +320,7 @@
 
 
       <!-- CUSTOMER DETAILS -->
-      <aside class="details-panel panel">
+      <aside class="details-panel panel" id="detailsPanel">
 
         <div class="details-top">
           <div>
@@ -307,14 +333,14 @@
         <!-- PROFILE -->
         <div class="customer-profile">
 
-          <div class="profile-avatar" id="profileAvatar">AM</div>
+          <div class="profile-avatar" id="profileAvatar">C</div>
 
-          <h3 id="profileName">Alex Morgan</h3>
+          <h3 id="profileName">No customer selected</h3>
 
-          <p id="profileEmail">alex.morgan@email.com</p>
+          <p id="profileEmail">—</p>
 
           <span class="customer-tag" id="customerTag">
-            NEW CUSTOMER
+            CUSTOMER
           </span>
 
         </div>
@@ -330,12 +356,12 @@
 
           <div>
             <span>Total orders</span>
-            <strong id="totalOrders">0</strong>
+            <strong id="totalOrders">—</strong>
           </div>
 
           <div>
             <span>Lifetime value</span>
-            <strong id="lifetimeValue">$0.00</strong>
+            <strong id="lifetimeValue">—</strong>
           </div>
 
         </div>
@@ -354,7 +380,7 @@
 
               <div>
                 <span class="muted-label">ORDER NUMBER</span>
-                <strong id="orderNumber">No order yet</strong>
+                <strong id="orderNumber">No order linked</strong>
               </div>
 
               <span class="order-status" id="orderStatus">—</span>
@@ -364,11 +390,13 @@
 
             <div class="product-row">
 
-              <div class="product-thumb">✦</div>
+              <div class="product-thumb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Zm3 0a4 4 0 0 1 8 0" /></svg>
+              </div>
 
               <div class="product-info">
-                <strong id="productName">No recent purchases</strong>
-                <span id="productDescription">Order details unavailable</span>
+                <strong id="productName">No order connected</strong>
+                <span id="productDescription">Order integration is not configured</span>
               </div>
 
               <strong id="productPrice">—</strong>
@@ -386,7 +414,7 @@
             </div>
 
             <p class="delivery-note" id="deliveryNote">
-              No order is linked to this customer profile.
+              Connect an order source to view verified order details.
             </p>
 
           </div>
@@ -403,6 +431,16 @@
 
           <div class="activity-list" id="activityList"></div>
 
+        </section>
+
+        <section class="detail-section memory-section">
+          <div class="section-heading">
+            <h3>Memory used</h3>
+            <span class="private-label">PRIVATE</span>
+          </div>
+          <div class="memory-list" id="memoryList">
+            <p class="memory-empty">Generate a suggestion to retrieve relevant support history.</p>
+          </div>
         </section>
 
 
@@ -434,6 +472,8 @@
 
     <!-- ACTIVITY PAGE -->
     <section class="activity-page panel" id="activityPage" hidden>
+
+      <button type="button" class="export-btn" id="exportCsv">Export CSV</button>
 
       <div class="activity-page-heading">
 
@@ -475,7 +515,7 @@
 
           <div>
             <h3>Tickets by issue type</h3>
-            <p>Based on customer messages in your inbox</p>
+            <p>AI-classified conversation categories</p>
           </div>
 
           <span class="chart-tag">All tickets</span>
@@ -488,8 +528,7 @@
 
 
       <p class="chart-footnote">
-        Issue categories are estimated from customer message keywords.
-        This is demo analytics, not a live AI classification service.
+        Categories are classified once by the AI service and saved to each conversation.
       </p>
 
     </section>
@@ -498,7 +537,36 @@
 
 </div>
 
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<dialog class="new-conversation-dialog" id="newConversationDialog">
+  <form id="newConversationForm" method="dialog">
+    <div class="dialog-heading">
+      <div>
+        <div class="eyebrow">INBOX</div>
+        <h2>New conversation</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeNewConversation" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <label for="newCustomerName">Customer name</label>
+    <input id="newCustomerName" name="name" maxlength="120" required>
+    <label for="newCustomerEmail">Customer email</label>
+    <input id="newCustomerEmail" name="email" type="email" maxlength="254" required>
+    <label for="newConversationSubject">Subject</label>
+    <input id="newConversationSubject" name="subject" maxlength="200" required>
+    <p class="form-error" id="newConversationError" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="quiet-action" id="cancelNewConversation">Cancel</button>
+      <button type="submit" class="send-btn" id="createConversationBtn">Create conversation</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+<script type="module" src="/js/main.js"></script>
 </body>
 </html>
