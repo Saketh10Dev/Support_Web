@@ -90,7 +90,7 @@ async function start() {
   const config = loadConfig();
   const { supabase, services } = await initializeServices(config);
   const app = createApp({ config, supabase, services });
-  const server = app.listen(config.port, () => {
+  const server = app.listen(config.port, "0.0.0.0", () => {
     log("info", "server.started", {
       port: config.port,
       environment: process.env.NODE_ENV || "development"
